@@ -1,0 +1,257 @@
+import { addDays, getTodayString } from '../utils/dates.js';
+
+export function createSampleData() {
+  const today = getTodayString();
+
+  const subjects = [
+    {
+      id: 'sub_dbms',
+      name: 'Database Management Systems',
+      color: '#4f46e5',
+      examDate: addDays(today, 9),
+      priority: 'high',
+    },
+    {
+      id: 'sub_os',
+      name: 'Operating Systems',
+      color: '#0891b2',
+      examDate: addDays(today, 14),
+      priority: 'high',
+    },
+    {
+      id: 'sub_cn',
+      name: 'Computer Networks',
+      color: '#10b981',
+      examDate: addDays(today, 21),
+      priority: 'medium',
+    },
+    {
+      id: 'sub_dsa',
+      name: 'Algorithms & Problem Solving',
+      color: '#f59e0b',
+      examDate: '',
+      priority: 'medium',
+    },
+  ];
+
+  const topics = [
+    {
+      id: 'top_dbms_1',
+      subjectId: 'sub_dbms',
+      name: 'ER Diagrams & Relational Model',
+      difficulty: 'easy',
+      priority: 'medium',
+      performance: {
+        attempted: 12,
+        correct: 11,
+        incorrect: 1,
+        understanding: 'excellent',
+        lastPracticedDate: addDays(today, -2),
+        notes: 'Comfortable with cardinality and weak entities.',
+      },
+      isCompleted: true,
+    },
+    {
+      id: 'top_dbms_2',
+      subjectId: 'sub_dbms',
+      name: 'SQL Joins & Nested Queries',
+      difficulty: 'medium',
+      priority: 'high',
+      performance: {
+        attempted: 15,
+        correct: 10,
+        incorrect: 5,
+        understanding: 'average',
+        lastPracticedDate: addDays(today, -1),
+        notes: 'Need more practice on correlated subqueries.',
+      },
+      isCompleted: true,
+    },
+    {
+      id: 'top_dbms_3',
+      subjectId: 'sub_dbms',
+      name: 'Normalization (1NF to BCNF)',
+      difficulty: 'hard',
+      priority: 'high',
+      performance: {
+        attempted: 10,
+        correct: 4,
+        incorrect: 6,
+        understanding: 'poor',
+        lastPracticedDate: addDays(today, -6),
+        notes: 'Confused between 3NF and BCNF decomposition steps.',
+      },
+      isCompleted: false,
+    },
+    {
+      id: 'top_dbms_4',
+      subjectId: 'sub_dbms',
+      name: 'Transactions & Concurrency Control',
+      difficulty: 'hard',
+      priority: 'high',
+      performance: null,
+      isCompleted: false,
+    },
+
+    {
+      id: 'top_os_1',
+      subjectId: 'sub_os',
+      name: 'CPU Scheduling Algorithms',
+      difficulty: 'medium',
+      priority: 'medium',
+      performance: {
+        attempted: 10,
+        correct: 9,
+        incorrect: 1,
+        understanding: 'good',
+        lastPracticedDate: addDays(today, -3),
+        notes: 'SRTF and Round Robin Gantt charts are clear.',
+      },
+      isCompleted: true,
+    },
+    {
+      id: 'top_os_2',
+      subjectId: 'sub_os',
+      name: 'Deadlocks & Banker Algorithm',
+      difficulty: 'hard',
+      priority: 'high',
+      performance: {
+        attempted: 8,
+        correct: 3,
+        incorrect: 5,
+        understanding: 'poor',
+        lastPracticedDate: addDays(today, -8),
+        notes: 'Made mistakes calculating the Need matrix.',
+      },
+      isCompleted: false,
+    },
+    {
+      id: 'top_os_3',
+      subjectId: 'sub_os',
+      name: 'Paging & Virtual Memory',
+      difficulty: 'hard',
+      priority: 'medium',
+      performance: null,
+      isCompleted: false,
+    },
+
+    {
+      id: 'top_cn_1',
+      subjectId: 'sub_cn',
+      name: 'OSI vs TCP/IP Layers',
+      difficulty: 'easy',
+      priority: 'low',
+      performance: null,
+      isCompleted: true,
+    },
+    {
+      id: 'top_cn_2',
+      subjectId: 'sub_cn',
+      name: 'IPv4 Subnetting & CIDR',
+      difficulty: 'medium',
+      priority: 'high',
+      performance: {
+        attempted: 12,
+        correct: 7,
+        incorrect: 5,
+        understanding: 'average',
+        lastPracticedDate: addDays(today, -10),
+        notes: 'Review VLSM mask calculations.',
+      },
+      isCompleted: false,
+    },
+    {
+      id: 'top_cn_3',
+      subjectId: 'sub_cn',
+      name: 'TCP Congestion Control',
+      difficulty: 'hard',
+      priority: 'medium',
+      performance: null,
+      isCompleted: false,
+    },
+
+    {
+      id: 'top_dsa_1',
+      subjectId: 'sub_dsa',
+      name: 'Trees & Graph Traversals',
+      difficulty: 'medium',
+      priority: 'high',
+      performance: null,
+      isCompleted: true,
+    },
+    {
+      id: 'top_dsa_2',
+      subjectId: 'sub_dsa',
+      name: 'Dynamic Programming Patterns',
+      difficulty: 'hard',
+      priority: 'high',
+      performance: {
+        attempted: 10,
+        correct: 4,
+        incorrect: 6,
+        understanding: 'poor',
+        lastPracticedDate: addDays(today, -5),
+        notes: 'Practice state transitions for 0/1 knapsack & LCS.',
+      },
+      isCompleted: false,
+    },
+  ];
+
+  const tasks = [
+    {
+      id: 'tsk_1',
+      subjectId: 'sub_dbms',
+      topicId: 'top_dbms_2',
+      date: addDays(today, -1),
+      startTime: '18:00',
+      durationMinutes: 60,
+      description: 'Practice nested SQL queries and aggregate joins',
+      isCompleted: true,
+    },
+    {
+      id: 'tsk_missed_1',
+      subjectId: 'sub_os',
+      topicId: 'top_os_2',
+      date: addDays(today, -1),
+      startTime: '20:00',
+      durationMinutes: 45,
+      description: 'Solve 5 Banker algorithm safety sequence problems',
+      isCompleted: false,
+    },
+    {
+      id: 'tsk_2',
+      subjectId: 'sub_dbms',
+      topicId: 'top_dbms_3',
+      date: today,
+      startTime: '17:00',
+      durationMinutes: 60,
+      description: 'Review functional dependencies and BCNF decomposition',
+      isCompleted: false,
+    },
+    {
+      id: 'tsk_3',
+      subjectId: 'sub_cn',
+      topicId: 'top_cn_2',
+      date: addDays(today, 1),
+      startTime: '18:00',
+      durationMinutes: 60,
+      description: 'Subnetting practice sheet',
+      isCompleted: false,
+    },
+  ];
+
+  const settings = {
+    studentName: 'Aarav',
+    hoursByWeekday: {
+      mon: 2,
+      tue: 2,
+      wed: 2.5,
+      thu: 2,
+      fri: 2,
+      sat: 4,
+      sun: 3.5,
+    },
+  };
+
+  return { subjects, topics, tasks, settings };
+}
